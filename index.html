@@ -856,6 +856,25 @@
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.34) !important;
     }
 
+
+    /* Standalone Supervisor Luxury Theme */
+    #splashScreen, #mainHeader, #appMain, #bottomNav, #sidebarDrawer, #sidebarBackdrop, #activeAlertBanner {
+      display: none !important;
+    }
+    .sup-luxury-card {
+      background: linear-gradient(155deg, rgba(13, 45, 82, 0.94) 0%, rgba(7, 25, 48, 0.97) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .sup-emblem-ring {
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18) 0%, rgba(15, 41, 77, 0.55) 70%);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.22);
+    }
+    .sup-gold-pill {
+      background: linear-gradient(135deg, #f59e0b 0%, #fde047 100%);
+      color: #0f172a;
+    }
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -1638,24 +1657,33 @@
     </div>
   </div>
 
-  <!-- 4. Hidden Supervisor Auth Modal -->
-  <div id="supervisorAuthModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/75 flex items-center justify-center p-3">
-    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-slate-200">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-sm font-black navy-brand flex items-center gap-2">
-          <i data-lucide="lock" class="w-4 h-4 text-sky-700"></i>
-          <span>بوابة المشرف المخفية</span>
-        </h2>
-        <button data-close-modal="supervisorAuthModal" type="button" class="p-1.5 rounded-lg bg-slate-100 text-slate-500">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+  <!-- 4. Full-Screen Luxury Standalone Supervisor Login Screen -->
+  <div id="supervisorAuthModal" class="no-print fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at 50% 22%, #0e5260 0%, #072844 52%, #031122 100%);">
+    <div class="sup-luxury-card w-full max-w-sm rounded-[30px] p-6 sm:p-7 text-white space-y-5">
+      <div class="flex flex-col items-center text-center">
+        <div class="sup-emblem-ring w-28 h-28 rounded-full flex items-center justify-center p-3 mb-4">
+          <img src="./eagle.webp" alt="شعار الهيئة" class="w-full h-full object-contain drop-shadow-lg" />
+        </div>
+        <h1 class="text-lg sm:text-xl font-black text-white tracking-tight leading-snug">الهيئة العامة للمنافذ والجمارك</h1>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-300 to-transparent my-2.5"></div>
+        <div class="text-sm sm:text-base font-extrabold text-amber-300">منفذ نصيب الحدودي</div>
+        <div class="text-xs font-bold text-sky-200/90 mt-1">قسم الآليات — النقل الداخلي</div>
       </div>
-      <div class="space-y-3">
-        <input id="supervisorEmailInput" type="email" autocomplete="username" placeholder="البريد الإلكتروني للمشرف (اختياري لحساب Supabase)" class="hidden w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold focus:outline-none focus:border-[#0f294d]" />
-        <input id="supervisorPassInput" type="password" autocomplete="current-password" placeholder="أدخل كلمة السر" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-center font-mono text-base tracking-widest focus:outline-none focus:border-[#0f294d]" />
-        <div id="supervisorAuthError" class="hidden text-xs font-bold text-rose-600 text-center">بيانات الدخول غير صحيحة أو يتطلب التحقق اتصالاً بالإنترنت</div>
-        <button id="supervisorLoginBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#0f294d] hover:bg-slate-800 text-white font-black text-sm transition">
-          دخول لوحة المشرف
+
+      <div class="space-y-3.5 pt-1">
+        <input id="supervisorEmailInput" type="email" autocomplete="username" placeholder="البريد الإلكتروني" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-xs font-bold" />
+        <div>
+          <label for="supervisorPassInput" class="block text-xs font-extrabold text-slate-200 mb-2 text-center">أدخل كلمة السر للدخول</label>
+          <input id="supervisorPassInput" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border-2 border-amber-300/40 text-white placeholder-slate-400 text-center font-mono text-lg tracking-widest focus:outline-none focus:border-amber-300 transition" />
+        </div>
+        <label class="flex items-center justify-center gap-2 text-xs font-bold text-slate-200/95 cursor-pointer select-none">
+          <input id="supRememberSessionChk" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded" />
+          <span>تذكّر الدخول على هذا الجهاز</span>
+        </label>
+        <div id="supervisorAuthError" class="hidden text-xs font-bold text-rose-200 bg-rose-950/70 border border-rose-400/50 rounded-xl py-2 px-3 text-center">كلمة السر غير صحيحة أو تعذّر التحقق</div>
+        <button id="supervisorLoginBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:brightness-105 text-slate-950 font-black text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>دخول لوحة التحكم</span>
         </button>
       </div>
     </div>
@@ -1669,9 +1697,14 @@
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>تحديث</span>
         </button>
-        <button data-close-modal="supervisorPanelModal" type="button" class="absolute left-0 top-0 px-3 py-1.5 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-black transition shadow">
-          إغلاق
-        </button>
+        <div class="absolute left-0 top-0 flex items-center gap-1.5">
+          <button id="supStandaloneThemeBtn" type="button" title="تبديل الوضع الليلي/النهاري" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-amber-300/45 text-amber-200 flex items-center justify-center transition shadow">
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <button id="supStandaloneLogoutBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-black transition shadow">
+            خروج
+          </button>
+        </div>
         <img src="./eagle.webp" alt="شعار" class="w-12 h-10 object-contain mb-1" />
         <div class="flex items-center justify-center gap-2 flex-wrap">
           <h2 class="text-base sm:text-lg font-black text-white">لوحة تحكم المشرف</h2>
@@ -2316,7 +2349,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'nassib_internal_transport_v11';
+      const STORAGE_KEY = 'nassib_supervisor_portal_v1';
       const DEPT_HEAD_NAME = 'عماد الشيخ';
       const SUPABASE_URL = 'https://attxslcdhmidbzqudjbu.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Z_vcoZn2lRCZ98lQkbnTQQ_kttl0Qqv';
@@ -5805,9 +5838,12 @@
         if (authorized) {
           closeModal('supervisorAuthModal');
           renderSupervisorDashboard();
-          openModal('supervisorPanelModal');
+          const remChk = document.getElementById('supRememberSessionChk');
+            state.supAutoLogin = !!(remChk && remChk.checked);
+            saveState(true);
+            openModal('supervisorPanelModal');
           playSuccessTone();
-          showToast('مرحباً بك في بوابة المشرف', 'success');
+          showToast('مرحباً بك في لوحة تحكم المشرف', 'success');
           supFetchAllFromSupabase();
           if (supAutoPollTimer) clearInterval(supAutoPollTimer);
           supAutoPollTimer = setInterval(() => {
@@ -8544,7 +8580,42 @@
                   state.vehicleType = keepType;
                   state.lastWipeId = a.id;
                   saveState();
-                  renderAll();
+                  const supThemeBtn = document.getElementById('supStandaloneThemeBtn');
+      if (supThemeBtn) {
+        supThemeBtn.addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState(true);
+          applyDarkModeUI();
+        });
+      }
+      const supLogoutBtn = document.getElementById('supStandaloneLogoutBtn');
+      if (supLogoutBtn) {
+        supLogoutBtn.addEventListener('click', () => {
+          state.supAutoLogin = false;
+          saveState(true);
+          if (supAutoPollTimer) clearInterval(supAutoPollTimer);
+          closeModal('supervisorPanelModal');
+          document.getElementById('supervisorPassInput').value = '';
+          document.getElementById('supervisorAuthError').classList.add('hidden');
+          openModal('supervisorAuthModal');
+          showToast('تم تسجيل الخروج بنجاح', 'info');
+        });
+      }
+      if (state.supAutoLogin && state.supVerifiedHash && state.supervisorPassword) {
+        closeModal('supervisorAuthModal');
+        renderSupervisorDashboard();
+        openModal('supervisorPanelModal');
+        supFetchAllFromSupabase();
+        if (supAutoPollTimer) clearInterval(supAutoPollTimer);
+        supAutoPollTimer = setInterval(() => {
+          if (!document.getElementById('supervisorPanelModal').classList.contains('hidden')) {
+            supFetchAllFromSupabase();
+          }
+        }, 60000);
+      } else {
+        openModal('supervisorAuthModal');
+      }
+      renderAll();
                   showToast('تم تصفير البيانات من قِبل المشرف', 'info');
                 }
                 return;
