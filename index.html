@@ -857,10 +857,41 @@
     }
 
 
-    input[type="date"], input[type="time"] {
+    input[type="time"] {
       direction: ltr !important;
       text-align: center !important;
       unicode-bidi: isolate !important;
+    }
+    input[type="date"] {
+      position: relative;
+      direction: rtl !important;
+      text-align: right !important;
+      min-height: 38px;
+    }
+    input[type="date"].date-is-empty::-webkit-datetime-edit,
+    input[type="date"].date-is-empty::-webkit-datetime-edit-fields-wrapper,
+    input[type="date"].date-is-empty::-webkit-datetime-edit-text,
+    input[type="date"].date-is-empty::-webkit-datetime-edit-month-field,
+    input[type="date"].date-is-empty::-webkit-datetime-edit-day-field,
+    input[type="date"].date-is-empty::-webkit-datetime-edit-year-field {
+      color: transparent !important;
+    }
+    input[type="date"].date-is-empty::before {
+      content: attr(data-placeholder);
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-weight: 800;
+      font-size: 12px;
+      pointer-events: none;
+      direction: rtl;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+    body.dark-mode input[type="date"].date-is-empty::before {
+      color: #94a3b8;
     }
     body.dark-mode input[type="date"], body.dark-mode input[type="time"] {
       color-scheme: dark;
@@ -898,6 +929,140 @@
       background: linear-gradient(135deg, #f59e0b 0%, #fde047 100%);
       color: #0f172a;
     }
+  
+    /* ================= إصلاح شامل للوضع الليلي (تباين كامل لجميع النصوص والبطاقات) ================= */
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-950,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-900,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).navy-brand,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-\[\#0f294d\] {
+      color: #f8fafc !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-600 {
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-500,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-slate-400 {
+      color: #cbd5e1 !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-\[\#0369a1\],
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-sky-600,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-sky-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-sky-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-sky-900,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-sky-950 {
+      color: #7dd3fc !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-emerald-600,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-emerald-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-emerald-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-emerald-900,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-teal-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-teal-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-teal-900 {
+      color: #5eead4 !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-amber-600,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-amber-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-amber-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-amber-900,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-amber-950 {
+      color: #fcd34d !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-rose-600,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-rose-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-rose-800,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-rose-900 {
+      color: #fda4af !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-indigo-600,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-indigo-700,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).text-indigo-800 {
+      color: #c7d2fe !important;
+    }
+
+    /* Keep dark text legible on bright solid amber buttons */
+    body.dark-mode .bg-amber-500,
+    body.dark-mode .bg-amber-400,
+    body.dark-mode .bg-amber-500 span,
+    body.dark-mode .bg-amber-400 span {
+      color: #0f172a !important;
+    }
+
+    /* Dark backgrounds for pastel / -100 / -200 / gradient cards */
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-slate-200,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-slate-200\/70 {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-emerald-100,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-emerald-200 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-sky-50\/90,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-sky-100,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-sky-200 {
+      background-color: rgba(14, 165, 233, 0.2) !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-amber-50\/90,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-amber-100,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-amber-200 {
+      background-color: rgba(245, 158, 11, 0.2) !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-rose-100,
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-rose-200 {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+    }
+    body.dark-mode :not(.a4-sheet):not(.a4-sheet *).bg-indigo-100 {
+      background-color: rgba(99, 102, 241, 0.22) !important;
+    }
+    /* Fleet details preview card & any light emerald/sky gradient card in Dark Mode */
+    body.dark-mode .from-emerald-50 {
+      background-image: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16)) !important;
+      background-color: #0f2238 !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+    }
+    body.dark-mode .border-emerald-200,
+    body.dark-mode .border-emerald-200\/80,
+    body.dark-mode .border-emerald-200\/60,
+    body.dark-mode .border-sky-200,
+    body.dark-mode .border-amber-200,
+    body.dark-mode .border-amber-300,
+    body.dark-mode .border-rose-200,
+    body.dark-mode .border-indigo-200 {
+      border-color: rgba(148, 163, 184, 0.28) !important;
+    }
+    /* Inputs, selects, options, placeholders & hover states in Dark Mode */
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder {
+      color: #94a3b8 !important;
+      opacity: 1 !important;
+    }
+    body.dark-mode select option {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+    }
+    body.dark-mode .hover\:bg-slate-50:hover,
+    body.dark-mode .hover\:bg-slate-100:hover,
+    body.dark-mode .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+    }
+    body.dark-mode #supA4PageSelectorBar {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode label {
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode .a4-sheet,
+    body.dark-mode .a4-sheet * {
+      color: #000000;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -1287,7 +1452,7 @@
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <input id="waterSearchInput" type="text" placeholder="ابحث عن نقطة ماء..." class="flex-1 sm:w-44 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
-            <input id="waterDateFilter" type="date" dir="ltr" lang="en" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
+            <input id="waterDateFilter" type="date" data-placeholder="يوم / شهر / سنة" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
           </div>
         </div>
 
@@ -1363,7 +1528,7 @@
               </h2>
               <p id="reportPagesHint" class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed"></p>
             </div>
-            <input id="driverReportDate" type="date" dir="ltr" lang="en" title="بحث بتاريخ محدد" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800" />
+            <input id="driverReportDate" type="date" data-placeholder="يوم / شهر / سنة" title="بحث بتاريخ محدد" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800" />
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
@@ -1762,7 +1927,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="supSearchQuery" type="text" placeholder="تصفية باسم السائق أو كود الآلية..." class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
-              <input id="supSearchDate" type="date" dir="ltr" lang="en" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
+              <input id="supSearchDate" type="date" data-placeholder="يوم / شهر / سنة" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
               <select id="supSearchCommander" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold">
                 <option value="all">كل أمري الحركة</option>
                 <option value="منصور الحسين">منصور الحسين</option>
@@ -1967,7 +2132,7 @@
                 <i data-lucide="droplets" class="w-4 h-4 text-sky-600"></i>
                 <span>تقارير تعبئة الماء — لوحة المشرف</span>
               </h3>
-              <input id="supWaterDateFilter" type="date" dir="ltr" lang="en" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
+              <input id="supWaterDateFilter" type="date" data-placeholder="يوم / شهر / سنة" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
             </div>
 
             <!-- اليوم | الأسبوع | الشهر -->
@@ -2240,7 +2405,7 @@
           </div>
           <div>
             <label for="editTripDateInput" class="block text-xs font-extrabold text-slate-700 mb-1">التاريخ</label>
-            <input id="editTripDateInput" type="date" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+            <input id="editTripDateInput" type="date" data-placeholder="يوم / شهر / سنة" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
           </div>
           <div>
             <label for="editTripStartTimeInput" class="block text-xs font-extrabold text-slate-700 mb-1">وقت الانطلاق</label>
@@ -2305,7 +2470,7 @@
           </div>
           <div>
             <label for="addTripDateInput" class="block text-xs font-extrabold text-slate-700 mb-1">التاريخ</label>
-            <input id="addTripDateInput" type="date" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+            <input id="addTripDateInput" type="date" data-placeholder="يوم / شهر / سنة" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <div>
@@ -4121,12 +4286,126 @@
       }
 
 
+      // ================= سجل الآليات الرسمي المعتمد (123 آلية — البحث بالكود حصراً) =================
+      const VEHICLE_FLEET_REGISTRY = {"1":["هيونداي","H1","فضي","2018","322414","مازوت","قسم الآليات","خدمة"],"2":["هيونداي","H1","فضي","2018","322677","مازوت","قسم الآليات","خدمة"],"3":["هيونداي","H1","فضي","2018","322644","مازوت","قسم الآليات","خدمة"],"4":["هيونداي","H1","أبيض","2018","322444","مازوت","المكتب الطبي","خدمة"],"5":["هيونداي","H1","أبيض","2014","111111","مازوت","قسم الآليات","خدمة"],"6":["هيونداي","H1","فضي","2018","322650","مازوت","الحماية والسلامة","خدمة"],"7":["هيونداي","ستاريا","أبيض","2026","54-47976","بنزين","أمانة الجمارك","خدمة"],"8":["هيونداي","H1","فضي","2018","322655","مازوت","قسم الآليات","خدمة"],"9":["تويوتا","RAV4","أسود","2024","12-97932","بنزين","الحماية والسلامة","مخصصة"],"10":["مازدا","مازدا زوم 3","أبيض","2010","540163","بنزين","أمانة الجمارك","خدمة"],"11":["كاتر بلر","رافعة شوكية","أصفر","2025","529-3817","مازوت","قسم الآليات","خدمة"],"12":["هيونداي","ستاريا","أبيض+أحمر","2026","895-1359","بنزين","المكتب الطبي","خدمة"],"13":["إطفائية مرسيدس","مرسيدس","أحمر","1997","111104","مازوت","قسم الآليات","خدمة"],"14":["ضاغطة فتون","فتون","أبيض","2020","111108","مازوت","قسم الآليات","خدمة"],"15":["جرار فاميلي","فاميلي","برتقالي","2022","1111102","مازوت","المنشآت والصيانة","خدمة"],"16":["صهريج مرسيدس","مرسيدس","أبيض","1972","111105","مازوت","قسم الآليات","خدمة"],"17":["باص 1 AK","AK","أبيض","2019","537559","مازوت","قسم الآليات","خدمة"],"18":["باص 2 AK","AK","أبيض","2019","537459","مازوت","قسم الآليات","خدمة"],"19":["باص 3 AK","AK","أبيض","2019","111107","مازوت","قسم الآليات","خدمة"],"20":["هيونداي","أفانتي","أبيض","2007","006977","بنزين","شؤون المسافرين","خدمة"],"21":["هيونداي","انتر","أبيض","2019","057271","مازوت","قسم الآليات","خدمة"],"22":["XCMG","بوك","أصفر","2023","1111089","مازوت","قسم الآليات","خدمة"],"23":["AVANT","بوك","أخضر","2017","111103","مازوت","قسم الآليات","خدمة"],"24":["باص فتون","فتون","أبيض","2009","76151","مازوت","قسم الآليات","خدمة"],"25":["تويوتا","رافعة شوكية","برتقالي","2019","111101","بنزين","قسم الآليات","خدمة"],"26":["هيونداي","بيك أب بورتر","أبيض","2026","54-19157","مازوت","الدعم والتوريد","خدمة"],"27":["كيا أوبتما","أوبتما","أبيض","2009","538124","بنزين","المكتب المالي","خدمة"],"28":["كيا أوبتما","أوبتما","أبيض","2009","538135","بنزين","العلاقات العامة","خدمة"],"29":["هيونداي","بيك أب بورتر","أبيض","2020","61-83684","مازوت","قسم الآليات","خدمة"],"30":["هيونداي","بيك أب بورتر","أبيض","2020","61-87174","مازوت","المنشآت والصيانة","خدمة"],"31":["ميتسوبيشي","L200","أبيض","2017","2322344","بنزين","الحماية والسلامة","خدمة"],"32":["بيك أب إيسوزو","داماكس","فضي","2010","539040","مازوت","المكتب التقني","خدمة"],"33":["تويوتا","بيك أب هايلكس","أبيض","2012","111109","بنزين","الحماية والسلامة","خدمة"],"34":["تويوتا","بيك أب هايلكس","أبيض","2013","111110","بنزين","الحماية والسلامة","خدمة"],"35":["هيونداي","بيك أب بورتر","أزرق","2010","057477","مازوت","المنشآت والصيانة","خدمة"],"36":["مازدا","مازدا زوم 3","جردوني","2009","554305","بنزين","المنشآت والصيانة","خدمة"],"37":["ميتسوبيشي","L300","أبيض","2000","620488","بنزين","قسم الآليات","خدمة"],"38":["كيا","K3","أبيض","2024","12-80341","بنزين","الإدارة","مخصصة"],"39":["كيا","K3","أبيض","2024","12-79741","بنزين","شؤون المسافرين","مخصصة"],"40":["كيا","K3","أبيض","2024","322236","بنزين","المكتب المالي","مخصصة"],"41":["تويوتا","RAV4","لؤلؤي","2024","12-57611","بنزين","الرقابة الداخلية","مخصصة"],"42":["هيونداي","إلنترا","أسود","2010","006983","بنزين","أمانة الجمارك","خدمة"],"43":["هيونداي","أفانتي","فضي","2009","131527","بنزين","أمانة الجمارك","خدمة"],"44":["جرار","نيو هولاند","أزرق","2026","","مازوت","قسم الآليات","خدمة"],"45":["كيا","K3","أبيض","2026","12-10736","بنزين","المعلوماتية والتحول الرقمي","مخصصة"],"46":["كيا","K4","أبيض","2027","12-26174","بنزين","","مخصصة"],"47":["هيونداي","توسان","أبيض","2009","538285","بنزين","الدعم والتوريد","خدمة"],"48":["هيونداي","بيك أب بورتر","أبيض","2020","61-83689","مازوت","قسم الآليات","خدمة"],"49":["هيونداي","توسان","أبيض","2009","538339","بنزين","الرقابة الداخلية","خدمة"],"50":["كيا","K3","أبيض","2024","12-30592","بنزين","المكتب الطبي","مخصصة"],"51":["كيا","سيرنتو","أبيض","2025","15-37939","بنزين","الإدارة","مخصصة"],"52":["كاتر بلر","رافعة شوكية","أصفر","2025","529-3808","مازوت","قسم الآليات","خدمة"],"53":["تويوتا","فورتشنر","جردوني","2007","878150","بنزين","الإدارة","خدمة"],"55":["XCMG","رافعة شوكية","أصفر","2022","110114","مازوت","قسم الآليات","خدمة"],"56":["هيونداي","انتر","أبيض","2022","47098","مازوت","قسم الآليات","خدمة"],"57":["كيا","K3","أبيض","2024","12-97931","بنزين","الارتباط","مخصصة"],"58":["كيا","K3","أبيض","2024","12-80472","بنزين","المنشآت والصيانة","مخصصة"],"59":["كيا","K3","أبيض","2024","12-31392","بنزين","العلاقات العامة","مخصصة"],"60":["ميتسوبيشي","L200","أبيض","2007","563039","مازوت","أمانة الجمارك","خدمة"],"61":["مازدا","مازدا E2200","أبيض","2007","560287","بنزين","المخابر والجودة","خدمة"],"62":["هيونداي","فان ستاركس","أبيض","2001","553783","مازوت","قسم الآليات","خدمة"],"63":["ميتسوبيشي","L200","أبيض","2022","601776","بنزين","الحماية والسلامة","خدمة"],"64":["كاتر بلر","رافعة شوكية","أصفر","2025","529-4485","مازوت","قسم الآليات","خدمة"],"65":["هيونداي","رافعة شوكية","أصفر","2026","","مازوت","قسم الآليات","خدمة"],"66":["هيونداي","رافعة شوكية","أصفر","2005","006975","مازوت","قسم الآليات","خدمة"],"67":["ميتسوبيشي","رافعة شوكية","أخضر","2010","006986","مازوت","قسم الآليات","خدمة"],"68":["دراجة نارية","PART","أسود","2016","9092866","بنزين","أمانة الجمارك","خدمة"],"69":["دراجة نارية","سوزوكي","أبيض","2015","0102987","بنزين","مستودع الآليات","خدمة"],"70":["دراجة نارية","RANGER","أحمر","2021","111850","بنزين","الحماية والسلامة","خدمة"],"71":["دراجة نارية","RANGER","أحمر","2021","1111879","بنزين","الحماية والسلامة","خدمة"],"72":["دراجة نارية","PART","أسود","2016","110033","بنزين","المنشآت والصيانة","خدمة"],"73":["دراجة نارية","PART","أسود","2016","1485392","بنزين","أمانة الجمارك","خدمة"],"74":["دراجة نارية","PART","أسود","2016","1459498","بنزين","أمانة الجمارك","خدمة"],"75":["دراجة نارية","PART","أسود","2016","0380278","بنزين","شؤون المسافرين","خدمة"],"76":["دراجة نارية","PART","أسود","2016","1113727","بنزين","المخابر والجودة","خدمة"],"77":["دراجة نارية","PART","أسود","2016","4434440","بنزين","المنشآت والصيانة","خدمة"],"78":["دراجة نارية","PART","أسود","2016","1111627","بنزين","المكتب المالي","خدمة"],"79":["دراجة نارية","PART","أسود","2016","1110043","بنزين","أمانة الجمارك","خدمة"],"80":["كيا","K3","أبيض","2024","322455","بنزين","مكتب التوجيه المعنوي","مخصصة"],"81":["دراجة نارية","PART","أسود","2016","1103072","بنزين","المخابر والجودة","خدمة"],"82":["دراجة نارية","سوزوكي","أبيض","2015","55239","بنزين","مستودع الآليات","خدمة"],"83":["دراجة نارية","PART","أسود","2016","1117676","بنزين","قسم الآليات","خدمة"],"84":["دراجة نارية","PART","أسود","2016","1111117","بنزين","المنشآت والصيانة","خدمة"],"85":["دراجة نارية","PART","أسود","2016","1111156","بنزين","المنشآت والصيانة","خدمة"],"86":["دراجة نارية","PART","أسود","2016","1701297","بنزين","قسم الآليات","خدمة"],"87":["دراجة نارية","PART","أسود","2016","5113771","بنزين","شؤون المسافرين","خدمة"],"88":["دراجة نارية","جالنك","أسود","2016","5113771","بنزين","الحماية والسلامة","خدمة"],"89":["دراجة نارية","جالنك","أسود","2016","6000291","بنزين","قسم الآليات","خدمة"],"90":["دراجة نارية","جالنك","أسود","2016","6000300","بنزين","الإدارة","خدمة"],"91":["دراجة نارية","جالنك","أسود","2016","6000255","بنزين","قسم الآليات","خدمة"],"92":["دراجة نارية","جالنك","أسود","2016","6000303","بنزين","الإدارة","خدمة"],"93":["دراجة نارية","PART","أسود","2016","8197949","بنزين","الحماية والسلامة","خدمة"],"94":["دراجة نارية","PART","أسود","2016","1111788","بنزين","المنشآت والصيانة","خدمة"],"95":["دراجة نارية","PART","أسود","2016","1414738","بنزين","قسم الآليات","خدمة"],"96":["دراجة نارية","PART","أسود","2016","3125848","بنزين","المنشآت والصيانة","خدمة"],"97":["دراجة نارية","PART","أسود","2016","2015585","بنزين","أمانة الجمارك","خدمة"],"98":["دراجة نارية","PART","أسود","2016","1301551","بنزين","أمانة الجمارك","خدمة"],"99":["دراجة نارية","PART","أسود","2016","1449895","بنزين","أمانة الجمارك","خدمة"],"100":["دراجة نارية","PART","أسود","2016","1140106","بنزين","أمانة الجمارك","خدمة"],"101":["تويوتا","RAV4","أسود","2024","505-5553","بنزين","أمانة الجمارك","مخصصة"],"102":["كيا","K3","أبيض","2025","15-37931","بنزين","التنمية الإدارية","مخصصة"],"103":["كيا","K3","أبيض","2025","15-79694","بنزين","المكتب التقني","مخصصة"],"104":["كيا","K3","أبيض","2025","15-37933","بنزين","المخابر والجودة","مخصصة"],"105":["كيا","K3","أبيض","2025","12-98672","بنزين","قسم الآليات","مخصصة"],"106":["كيا","K3","أبيض","2025","12-57086","بنزين","قسم المعلوماتية","مخصصة"],"107":["VOLVO","شاحنة","أبيض","2017","1832506","مازوت","أمانة الجمارك","خدمة"],"108":["مولدة كهرباء","PERKINS","أصفر","","7115400","مازوت","شؤون المسافرين","خدمة"],"109":["TEREX","A350","أبيض","2003","7109930","مازوت","قسم الآليات","خدمة"],"110":["هيونداي","رافعة شوكية","أصفر","2025","006987","مازوت","قسم الآليات","خدمة"],"111":["هيونداي","رافعة شوكية","أصفر","2026","","مازوت","قسم الآليات","خدمة"],"112":["هيونداي","رافعة شوكية","أصفر","2026","","مازوت","قسم الآليات","خدمة"],"113":["هيونداي","رافعة شوكية","أصفر","2026","","مازوت","قسم الآليات","خدمة"],"114":["دراجة نارية","BOXER","أبيض+أسود","2026","037245","بنزين","الحماية والسلامة","خدمة"],"115":["دراجة نارية","BOXER","أبيض+أسود","2026","037175","بنزين","الحماية والسلامة","خدمة"],"116":["دراجة نارية","BOXER","أبيض+أسود","2026","037208","بنزين","الحماية والسلامة","خدمة"],"117":["دراجة نارية","BOXER","أبيض+أسود","2026","037244","بنزين","الحماية والسلامة","خدمة"],"118":["دراجة نارية","BOXER","أبيض+أسود","2026","037173","بنزين","الحماية والسلامة","خدمة"],"119":["دراجة نارية","BOXER","أبيض+أسود","2026","037183","بنزين","الحماية والسلامة","خدمة"],"120":["دراجة نارية","BOXER","أبيض+أسود","2026","037210","بنزين","الحماية والسلامة","خدمة"],"121":["دراجة نارية","BOXER","أبيض+أسود","2026","037171","بنزين","الحماية والسلامة","خدمة"],"122":["دراجة نارية","BOXER","أبيض+أسود","2026","037185","بنزين","الحماية والسلامة","خدمة"],"123":["دراجة نارية","BOXER","أبيض+أسود","2026","037241","بنزين","الحماية والسلامة","خدمة"],"124":["مولدة كهرباء","PERKINS","أسود","2020","1458000","مازوت","شؤون المسافرين","خدمة"]};
+
+      function normalizeFleetCodeOnly(rawCode) {
+        let s = String(rawCode === undefined || rawCode === null ? '' : rawCode).trim();
+        if (!s) return '';
+        s = s.replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+        s = s.replace(/^كود\s*/i, '').trim();
+        if (!/^\d+$/.test(s)) return '';
+        return s.replace(/^0+(?=\d)/, '');
+      }
+
+      function getFleetDisplayName(typeStr, modelStr) {
+        const t = String(typeStr || '').trim();
+        const m = String(modelStr || '').trim();
+        if (!m) return t || 'آلية';
+        if (!t) return m;
+        const tLow = t.toLowerCase();
+        const mLow = m.toLowerCase();
+        if (tLow.includes(mLow)) return t;
+        if (mLow.includes(tLow)) return m;
+        return `${t} ${m}`;
+      }
+
+      function lookupFleetVehicle(rawCode) {
+        const code = normalizeFleetCodeOnly(rawCode);
+        if (!code) return null;
+        const row = VEHICLE_FLEET_REGISTRY[code];
+        if (!row) return null;
+        const [t, m, c, y, p, f, d, s] = row;
+        return {
+          code,
+          type: t || '',
+          model: m || '',
+          color: c || '',
+          year: y || '',
+          plate: p || '',
+          fuel: f || '',
+          dept: d || '',
+          usage: s || '',
+          fullName: getFleetDisplayName(t, m)
+        };
+      }
+
+      function formatFleetMetaSummary(v) {
+        if (!v) return '';
+        const parts = [];
+        if (v.plate) parts.push(`لوحة: ${v.plate}`);
+        if (v.year) parts.push(`موديل: ${v.year}`);
+        if (v.color) parts.push(v.color);
+        if (v.fuel) parts.push(v.fuel);
+        if (v.dept) parts.push(v.dept);
+        return parts.join(' • ');
+      }
+
+      function formatFleetA4Strip(v) {
+        if (!v) return '';
+        const parts = [];
+        parts.push(`رقم اللوحة: ${v.plate || '—'}`);
+        if (v.year) parts.push(`الموديل: ${v.year}`);
+        if (v.color) parts.push(`اللون: ${v.color}`);
+        if (v.fuel) parts.push(`الوقود: ${v.fuel}`);
+        if (v.dept) parts.push(`التابعية: ${v.dept}${v.usage ? ' (' + v.usage + ')' : ''}`);
+        else if (v.usage) parts.push(`التصنيف: ${v.usage}`);
+        return parts.join('   •   ');
+      }
+
+      function renderFleetPreviewCard(containerEl, rawCode) {
+        if (!containerEl) return null;
+        const trimmed = String(rawCode || '').trim();
+        if (!trimmed) {
+          containerEl.innerHTML = '';
+          containerEl.classList.add('hidden');
+          return null;
+        }
+        const v = lookupFleetVehicle(trimmed);
+        containerEl.classList.remove('hidden');
+        if (!v) {
+          containerEl.innerHTML = `
+            <div class="rounded-2xl border border-amber-300 bg-amber-50/90 px-3.5 py-2.5 text-xs font-extrabold text-amber-900 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+              <span>الكود «${escapeHtml(trimmed)}» غير موجود في سجل الآليات المعتمد (1 – 124). يرجى إدخال رقم الكود الصحيح.</span>
+            </div>`;
+          return null;
+        }
+        const usageBadgeClass = v.usage === 'مخصصة'
+          ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+          : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        containerEl.innerHTML = `
+          <div class="rounded-2xl border-2 border-emerald-400/70 bg-gradient-to-br from-emerald-50 to-sky-50/80 p-3 shadow-sm text-right">
+            <div class="flex items-center justify-between gap-2 flex-wrap border-b border-emerald-200/80 pb-2 mb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#0f294d] text-white text-xs font-black shrink-0">كود ${escapeHtml(v.code)}</span>
+                <span class="text-sm font-black text-slate-900 truncate">${escapeHtml(v.fullName)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black border ${usageBadgeClass}">${escapeHtml(v.usage || 'خدمة')}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-[11px] font-bold text-slate-700">
+              <div><span class="text-slate-500">النوع:</span> <span class="font-black text-slate-900">${escapeHtml(v.type || '—')}</span></div>
+              <div><span class="text-slate-500">الطراز:</span> <span class="font-black text-slate-900">${escapeHtml(v.model || '—')}</span></div>
+              <div><span class="text-slate-500">رقم اللوحة:</span> <span class="font-mono font-black text-[#0369a1]">${escapeHtml(v.plate || 'غير مسجّلة')}</span></div>
+              <div><span class="text-slate-500">الموديل:</span> <span class="font-mono font-black text-slate-900">${escapeHtml(v.year || '—')}</span></div>
+              <div><span class="text-slate-500">اللون:</span> <span class="font-black text-slate-900">${escapeHtml(v.color || '—')}</span></div>
+              <div><span class="text-slate-500">الوقود:</span> <span class="font-black text-slate-900">${escapeHtml(v.fuel || '—')}</span></div>
+              <div class="col-span-2 sm:col-span-3 pt-1 border-t border-emerald-200/60"><span class="text-slate-500">التابعية:</span> <span class="font-black text-emerald-900">${escapeHtml(v.dept || 'غير محددة')}</span></div>
+            </div>
+          </div>`;
+        return v;
+      }
+
       function cleanVehicleParts(rawType, rawCode) {
         let vType = String(rawType || '').trim();
         let vCode = String(rawCode || '').trim();
         if (vCode) {
           vCode = vCode.replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
           vCode = vCode.replace(/^كود\s*/i, '').trim();
+        }
+        const fleet = lookupFleetVehicle(vCode);
+        if (fleet) {
+          return { vType: fleet.fullName, vCode: fleet.code };
         }
         if (vType && vCode && vCode !== '—') {
           const codeEsc = vCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -4688,11 +4967,12 @@
                 </div>
               </div>
 
-              <div style="position:relative; z-index:2; display:grid; grid-template-columns:repeat(2,1fr); gap:6px 14px; background:#f8fafc; border:1px solid #334155; border-radius:8px; padding:9px 12px; margin-bottom:10px; font-size:12px; color:#000000;">
-                <div><strong>السائق:</strong> ${escapeHtml(pageDriverName)} ${pageEmpCode ? '<span style="font-family:monospace; color:#0369a1; font-weight:900;">[' + escapeHtml(pageEmpCode) + ']</span>' : ''}</div>
+              <div style="position:relative; z-index:2; display:grid; grid-template-columns:repeat(2,1fr); gap:5px 14px; background:#f8fafc; border:1px solid #334155; border-radius:8px; padding:8px 12px; margin-bottom:10px; font-size:12px; color:#000000;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><strong style="font-size:13px; color:#0f294d;">السائق:</strong> <span style="font-size:15.5px; font-weight:900; color:#0f294d; background:#e0f2fe; border:1.5px solid #0284c7; border-radius:6px; padding:1px 10px; line-height:1.35;">${escapeHtml(pageDriverName)}</span></div>
                 <div><strong>الآلية:</strong> ${formatVehicleHtml(pageVehType, pageVehCode)}</div>
                 <div><strong>أمر الحركة:</strong> ${escapeHtml(pageCommander)}</div>
                 <div><strong>تفقد الآلية:</strong> ${inspBadgeHtml}</div>
+                ${(() => { const fl = lookupFleetVehicle(pageVehCode); if (!fl) return ''; return `<div style="grid-column:1 / -1; border-top:1px dashed #cbd5e1; padding-top:5px; margin-top:2px; font-size:11px; color:#1e293b; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center;"><span><strong>اللوحة:</strong> <span style="font-family:monospace; color:#0369a1; font-weight:900;">${escapeHtml(fl.plate || '—')}</span></span>${fl.year ? `<span><strong>الموديل:</strong> <span style="font-family:monospace; font-weight:800;">${escapeHtml(fl.year)}</span></span>` : ''}${fl.color ? `<span><strong>اللون:</strong> ${escapeHtml(fl.color)}</span>` : ''}${fl.fuel ? `<span><strong>الوقود:</strong> ${escapeHtml(fl.fuel)}</span>` : ''}${fl.dept ? `<span><strong>التابعية:</strong> ${escapeHtml(fl.dept)}${fl.usage ? ' (' + escapeHtml(fl.usage) + ')' : ''}</span>` : ''}</div>`; })()}
               </div>
 
               <table>
@@ -4877,9 +5157,11 @@
         ctx.lineTo(W - padX, ruleY);
         ctx.stroke();
 
-        // Metadata info box
+        // Metadata info box (with optional Fleet Registry strip)
+        const chunkFleet = lookupFleetVehicle(chunkObj.vehicleCode || meta.vehicleCode || '');
+        const fleetStripText = (domOverride && domOverride.metaTexts && domOverride.metaTexts[4]) || formatFleetA4Strip(chunkFleet);
         const boxY = ruleY + 14;
-        const boxH = 88;
+        const boxH = fleetStripText ? 116 : 88;
         ctx.fillStyle = '#f8fafc';
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.6;
@@ -4895,7 +5177,6 @@
         const chunkInspected = chunkObj.inspected !== undefined ? chunkObj.inspected : !!meta.inspected;
         const chunkInspStatus = chunkObj.inspectionStatus !== undefined ? chunkObj.inspectionStatus : (meta.inspectionStatus || '');
         const chunkInspNote = chunkObj.inspectionNote !== undefined ? chunkObj.inspectionNote : (meta.inspectionNote || '');
-        const empSuffix = chunkEmpCode ? ` [${chunkEmpCode}]` : '';
         const inspText = !chunkInspected
           ? 'لم يُسجّل'
           : (chunkInspStatus === 'تحتاج صيانة'
@@ -4904,19 +5185,64 @@
         const inspColor = !chunkInspected ? '#000000' : (chunkInspStatus === 'تحتاج صيانة' ? '#dc2626' : '#15803d');
 
         ctx.textAlign = 'right';
-        ctx.font = `800 19px ${FONT_FAM}`;
-        const m0 = (domOverride && domOverride.metaTexts && domOverride.metaTexts[0]) || `السائق: ${chunkDrvName}${empSuffix}`;
+        const m0Raw = (domOverride && domOverride.metaTexts && domOverride.metaTexts[0]) || `السائق: ${chunkDrvName}`;
+        const m0Clean = m0Raw.replace(/\s*\[[^\]]*\]\s*/g, ' ').trim();
+        const drvDisplayName = m0Clean.replace(/^السائق\s*:\s*/, '').trim() || chunkDrvName;
         const m1 = (domOverride && domOverride.metaTexts && domOverride.metaTexts[1]) || `الآلية: ${formatVehicleText(chunkObj.vehicleType || 'آلية', chunkObj.vehicleCode || '—')}`;
         const m2 = (domOverride && domOverride.metaTexts && domOverride.metaTexts[2]) || `أمر الحركة: ${chunkCmdName}`;
         const m3 = (domOverride && domOverride.metaTexts && domOverride.metaTexts[3]) || `تفقد الآلية: ${inspText}`;
+
+        // Prominent print-ready Driver Name badge (without employee code)
+        const drvLabelX = W - padX - 16;
+        ctx.font = `900 19px ${FONT_FAM}`;
+        ctx.fillStyle = '#0f294d';
+        ctx.fillText('السائق:', drvLabelX, boxY + 25);
+        const lblW = ctx.measureText('السائق:').width;
+        ctx.font = `900 22px ${FONT_FAM}`;
+        const maxPillTextW = Math.max(120, (innerW / 2) - lblW - 58);
+        const nameW = Math.min(ctx.measureText(drvDisplayName).width, maxPillTextW);
+        const pillPadX = 14;
+        const pillW = nameW + pillPadX * 2;
+        const pillH = 34;
+        const pillRightX = drvLabelX - lblW - 10;
+        const pillLeftX = pillRightX - pillW;
+        const pillTopY = boxY + 25 - pillH / 2;
+        ctx.fillStyle = '#e0f2fe';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(pillLeftX, pillTopY, pillW, pillH, 8);
+        else ctx.rect(pillLeftX, pillTopY, pillW, pillH);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0f294d';
+        ctx.fillText(drvDisplayName, pillRightX - pillPadX, boxY + 26, maxPillTextW);
+
+        ctx.font = `800 19px ${FONT_FAM}`;
         ctx.fillStyle = '#000000';
-        ctx.fillText(m0, W - padX - 16, boxY + 26, innerW / 2 - 24);
-        ctx.fillText(m2, W - padX - 16, boxY + 62, innerW / 2 - 24);
+        ctx.fillText(m2, W - padX - 16, boxY + 58, innerW / 2 - 24);
 
         ctx.fillStyle = '#000000';
-        ctx.fillText(m1, padX + innerW / 2 - 12, boxY + 26, innerW / 2 - 24);
+        ctx.fillText(m1, padX + innerW / 2 - 12, boxY + 25, innerW / 2 - 24);
         ctx.fillStyle = inspColor;
-        ctx.fillText(m3, padX + innerW / 2 - 12, boxY + 62, innerW / 2 - 24);
+        ctx.fillText(m3, padX + innerW / 2 - 12, boxY + 58, innerW / 2 - 24);
+
+        if (fleetStripText) {
+          ctx.save();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padX + 16, boxY + 78);
+          ctx.lineTo(W - padX - 16, boxY + 78);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#1e293b';
+          ctx.font = `800 15.5px ${FONT_FAM}`;
+          ctx.textAlign = 'right';
+          ctx.fillText(fleetStripText, W - padX - 16, boxY + 98, innerW - 32);
+          ctx.restore();
+        }
 
         // 7-Column RTL Table
         const tableTop = boxY + boxH + 14;
@@ -6566,9 +6892,15 @@
         document.getElementById('supA4ModalTitle').textContent = title;
         document.getElementById('supA4ModalSub').textContent = sub;
         document.getElementById('supA4PrintBtn').classList.remove('hidden');
-        const editBtnC = document.getElementById('supA4EditToggleBtn');
-        if (editBtnC) editBtnC.classList.remove('hidden');
+        const spElC = document.getElementById('supervisorPortal');
+        const canEditCustom = !!(spElC && !spElC.classList.contains('hidden'));
+        a4PreviewContext.canEdit = canEditCustom;
         setA4PreviewEditMode(false);
+        const editBtnC = document.getElementById('supA4EditToggleBtn');
+        if (editBtnC) {
+          editBtnC.classList.toggle('hidden', !canEditCustom);
+          editBtnC.style.display = canEditCustom ? '' : 'none';
+        }
         document.getElementById('supA4PreviewBody').innerHTML = htmlStr;
         if (a4PreviewContext.selectedPages.size === 0) {
           const count = document.querySelectorAll('#supA4PreviewBody .a4-sheet').length;
@@ -6591,10 +6923,14 @@
           ? `عدد الأوراق: ${totalPages} • عند المشاركة تُرسل جميع الأعمال دفعة واحدة`
           : `عدد الأوراق: ${totalPages} • حدد الصور المطلوبة للمشاركة`;
         document.getElementById('supA4PrintBtn').classList.toggle('hidden', mode === 'driver');
-        const editBtnM = document.getElementById('supA4EditToggleBtn');
-        if (editBtnM) editBtnM.classList.toggle('hidden', mode === 'driver');
+        a4PreviewContext.canEdit = (mode !== 'driver');
         document.getElementById('supA4PreviewBody').innerHTML = html;
         setA4PreviewEditMode(false);
+        const editBtnM = document.getElementById('supA4EditToggleBtn');
+        if (editBtnM) {
+          editBtnM.classList.toggle('hidden', mode === 'driver');
+          editBtnM.style.display = (mode === 'driver') ? 'none' : '';
+        }
         renderA4PageSelectorBar();
         openModal('supA4PreviewModal');
         requestAnimationFrame(() => fitA4PreviewToScreen());
@@ -6674,7 +7010,15 @@
         showToast(`تم حفظ ${items.length} صورة محددة بنجاح ✓`, 'success');
       });
 
+      function isA4EditAllowed() {
+        if (a4PreviewContext && a4PreviewContext.mode === 'driver') return false;
+        if (a4PreviewContext && a4PreviewContext.canEdit === false) return false;
+        return true;
+      }
+
       function setA4PreviewEditMode(enable) {
+        const allowed = isA4EditAllowed();
+        if (!allowed) enable = false;
         a4PreviewContext.isEditing = !!enable;
         const body = document.getElementById('supA4PreviewBody');
         const btn = document.getElementById('supA4EditToggleBtn');
@@ -6696,10 +7040,15 @@
         });
         if (enable) a4PreviewContext.hasManualEdits = true;
         if (btn) {
-          if (enable) {
+          if (!allowed) {
+            btn.className = 'hidden px-3 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black items-center gap-1.5 shadow-sm transition';
+            btn.style.display = 'none';
+          } else if (enable) {
+            btn.style.display = '';
             btn.className = 'px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black flex items-center gap-1.5 shadow-sm transition';
             btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>حفظ التعديل ✓</span>';
           } else {
+            btn.style.display = '';
             btn.className = 'px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-sm transition';
             btn.innerHTML = '<i data-lucide="pencil" class="w-4 h-4"></i><span>تحرير الخانات</span>';
           }
@@ -9141,7 +9490,28 @@
         });
       }
       reconcileBgSyncedTripsFromIdb();
-      window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
+  
+      // ================= إصلاح نص حقل التاريخ (يوم / شهر / سنة) بدلاً من النص المعكوس =================
+      function syncArabicDateInputs() {
+        document.querySelectorAll('input[type="date"]').forEach(el => {
+          if (!el.getAttribute('data-placeholder')) el.setAttribute('data-placeholder', 'يوم / شهر / سنة');
+          el.classList.toggle('date-is-empty', !el.value);
+        });
+      }
+      document.addEventListener('input', (e) => {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') {
+          e.target.classList.toggle('date-is-empty', !e.target.value);
+        }
+      });
+      document.addEventListener('change', (e) => {
+        if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') {
+          e.target.classList.toggle('date-is-empty', !e.target.value);
+        }
+      });
+      setInterval(syncArabicDateInputs, 900);
+      syncArabicDateInputs();
+
+    window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
 
       const supThemeBtn = document.getElementById('supStandaloneThemeBtn');
       if (supThemeBtn) {
