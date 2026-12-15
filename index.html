@@ -1063,6 +1063,26 @@
       color: #000000;
     }
 
+  
+    /* ================= الارتقاء بالهوية البصرية الرسمية (النسر الذهبي والكحلي الملكي) ================= */
+    .emblem-glow {
+      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.55)) drop-shadow(0 0 18px rgba(212, 175, 55, 0.22)) !important;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .emblem-glow:hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 3px 12px rgba(212, 175, 55, 0.72)) drop-shadow(0 0 22px rgba(212, 175, 55, 0.32)) !important;
+    }
+    .luxury-gold-rule {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.9) 50%, transparent 100%);
+    }
+    .luxury-section-hero {
+      background: linear-gradient(135deg, #091a32 0%, #0f294d 55%, #163d73 100%);
+      box-shadow: 0 12px 28px -12px rgba(9, 26, 50, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -4422,12 +4442,23 @@
       function formatVehicleText(rawType, rawCode) {
         const { vType, vCode } = cleanVehicleParts(rawType, rawCode);
         if (!vCode || vCode === '—') return vType;
+        if (vCode === 'بدون كود') {
+          if (!vType || vType === 'آلية' || vType.includes('بدون كود')) return vType && vType !== 'آلية' ? vType : 'سيارة بدون كود';
+          return `${vType} (بدون كود)`;
+        }
         return `${vType} كود ${vCode}`;
       }
 
       function formatVehicleHtml(rawType, rawCode) {
         const { vType, vCode } = cleanVehicleParts(rawType, rawCode);
         if (!vCode || vCode === '—') return escapeHtml(vType);
+        if (vCode === 'بدون كود') {
+          const cleanLabel = (!vType || vType === 'آلية' || vType.includes('بدون كود')) ? (vType && vType !== 'آلية' ? vType : 'سيارة بدون كود') : vType;
+          if (cleanLabel.includes('بدون كود')) {
+            return `<span style="color:#b45309; font-weight:900;">${escapeHtml(cleanLabel)}</span>`;
+          }
+          return `${escapeHtml(cleanLabel)} <span style="color:#b45309; font-weight:900;">(بدون كود)</span>`;
+        }
         return `${escapeHtml(vType)} كود <span style="color:#0369a1; font-weight:900;">${escapeHtml(vCode)}</span>`;
       }
 
@@ -5411,6 +5442,14 @@
       }
 
       async function saveA4ReportAsImage(driverNameFilter, customTripsList) {
+        const chkTrips = Array.isArray(customTripsList)
+          ? customTripsList
+          : state.trips.filter(t => (!driverNameFilter || normalizeArabic(t.driverName || '') === normalizeArabic(driverNameFilter)));
+        if (!chkTrips || chkTrips.length === 0) {
+          playErrorTone();
+          showToast('لا يمكن حفظ تقرير فارغ — لا توجد أي حركات مسجّلة', 'warning');
+          return;
+        }
         showToast('جارٍ تجهيز صفحات التقرير بدقة عالية...', 'info');
         try {
           const { blobs } = await renderA4SheetsToBlobs(driverNameFilter, customTripsList);
@@ -8051,6 +8090,11 @@
       }
 
       async function shareWaterReportWhatsapp(cat, dateStr, driverName, filledMap) {
+        if (!filledMap || Object.keys(filledMap).length === 0) {
+          playErrorTone();
+          showToast('لا يمكن مشاركة تقرير مياه فارغ — لا توجد نقاط معبّأة في هذا التاريخ', 'warning');
+          return;
+        }
         const { meta } = buildWaterA4Html(cat, dateStr, driverName, filledMap);
         showToast('جارٍ تجهيز صورة تقرير الماء بدقة عالية...', 'info');
         try {
