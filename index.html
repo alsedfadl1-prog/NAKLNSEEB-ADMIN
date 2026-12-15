@@ -857,6 +857,29 @@
     }
 
 
+    input[type="date"], input[type="time"] {
+      direction: ltr !important;
+      text-align: center !important;
+      unicode-bidi: isolate !important;
+    }
+    body.dark-mode input[type="date"], body.dark-mode input[type="time"] {
+      color-scheme: dark;
+    }
+    body.dark-mode .sup-quick-print-box {
+      background: #0f2238 !important;
+      border-color: rgba(251, 191, 36, 0.35) !important;
+    }
+    body.dark-mode .sup-quick-print-box .sup-qp-title {
+      color: #fde68a !important;
+    }
+    body.dark-mode .sup-quick-print-water {
+      background: #0f2238 !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+    }
+    body.dark-mode .sup-quick-print-water .sup-qp-title {
+      color: #bae6fd !important;
+    }
+
     /* Standalone Supervisor Luxury Theme */
     #splashScreen, #mainHeader, #appMain, #bottomNav, #sidebarDrawer, #sidebarBackdrop, #activeAlertBanner {
       display: none !important;
@@ -1264,7 +1287,7 @@
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
             <input id="waterSearchInput" type="text" placeholder="ابحث عن نقطة ماء..." class="flex-1 sm:w-44 px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
-            <input id="waterDateFilter" type="date" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
+            <input id="waterDateFilter" type="date" dir="ltr" lang="en" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
           </div>
         </div>
 
@@ -1340,7 +1363,7 @@
               </h2>
               <p id="reportPagesHint" class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed"></p>
             </div>
-            <input id="driverReportDate" type="date" title="بحث بتاريخ محدد" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800" />
+            <input id="driverReportDate" type="date" dir="ltr" lang="en" title="بحث بتاريخ محدد" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-800" />
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
@@ -1693,15 +1716,15 @@
   <div id="supervisorPanelModal" class="no-print hidden fixed inset-0 z-50 bg-slate-100 flex flex-col w-full h-[100dvh] overflow-hidden">
     <div class="sup-glass-header px-4 sm:px-6 pt-3 pb-4 text-white shrink-0 shadow-md">
       <div class="max-w-6xl mx-auto flex flex-col items-center relative">
-        <button id="supManualRefreshBtn" type="button" class="absolute right-0 top-0 px-3 py-1.5 rounded-full bg-emerald-500/90 hover:bg-emerald-600 text-white text-[11px] font-black flex items-center gap-1 transition shadow">
+        <button id="supManualRefreshBtn" type="button" class="absolute right-0 top-0 z-20 cursor-pointer px-3 py-1.5 rounded-full bg-emerald-500/90 hover:bg-emerald-600 text-white text-[11px] font-black flex items-center gap-1 transition shadow">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>تحديث</span>
         </button>
-        <div class="absolute left-0 top-0 flex items-center gap-1.5">
-          <button id="supStandaloneThemeBtn" type="button" title="تبديل الوضع الليلي/النهاري" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-amber-300/45 text-amber-200 flex items-center justify-center transition shadow">
+        <div class="absolute left-0 top-0 z-20 flex items-center gap-1.5">
+          <button id="supStandaloneThemeBtn" type="button" title="تبديل الوضع الليلي/النهاري" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-amber-300/45 text-amber-200 flex items-center justify-center transition shadow cursor-pointer">
             <i data-lucide="moon" class="w-4 h-4"></i>
           </button>
-          <button id="supStandaloneLogoutBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-black transition shadow">
+          <button id="supStandaloneLogoutBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-black transition shadow cursor-pointer">
             خروج
           </button>
         </div>
@@ -1739,7 +1762,7 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="supSearchQuery" type="text" placeholder="تصفية باسم السائق أو كود الآلية..." class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
-              <input id="supSearchDate" type="date" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
+              <input id="supSearchDate" type="date" dir="ltr" lang="en" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold" />
               <select id="supSearchCommander" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-bold">
                 <option value="all">كل أمري الحركة</option>
                 <option value="منصور الحسين">منصور الحسين</option>
@@ -1761,9 +1784,9 @@
               </button>
             </div>
             <!-- خيارات الطباعة السريعة للمشرف: اليوم / الأسبوع / الشهر + فلترة أمر الحركة (كل ورقة مستقلة باسم السائق) -->
-            <div class="p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-2">
+            <div class="sup-quick-print-box p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-[11px] font-black text-amber-950 flex items-center gap-1.5">
+                <div class="sup-qp-title text-[11px] font-black text-amber-950 flex items-center gap-1.5">
                   <i data-lucide="printer" class="w-3.5 h-3.5 text-amber-700"></i>
                   <span>طباعة مرتّبة باسم السائق (كل ورقة مستقلة)</span>
                 </div>
@@ -1944,7 +1967,7 @@
                 <i data-lucide="droplets" class="w-4 h-4 text-sky-600"></i>
                 <span>تقارير تعبئة الماء — لوحة المشرف</span>
               </h3>
-              <input id="supWaterDateFilter" type="date" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
+              <input id="supWaterDateFilter" type="date" dir="ltr" lang="en" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs font-black" />
             </div>
 
             <!-- اليوم | الأسبوع | الشهر -->
@@ -1971,8 +1994,8 @@
             </div>
 
             <!-- طباعة تقارير الماء المباشرة: يومي / أسبوعي / شهري -->
-            <div class="p-2.5 rounded-xl bg-sky-50/90 border border-sky-200 space-y-2">
-              <div class="text-[11px] font-black text-sky-950 flex items-center gap-1.5">
+            <div class="sup-quick-print-water p-2.5 rounded-xl bg-sky-50/90 border border-sky-200 space-y-2">
+              <div class="sup-qp-title text-[11px] font-black text-sky-950 flex items-center gap-1.5">
                 <i data-lucide="printer" class="w-3.5 h-3.5 text-sky-700"></i>
                 <span>طباعة تقارير الماء حسب الفترة (كل ورقة مستقلة باسم السائق)</span>
               </div>
@@ -2217,7 +2240,15 @@
           </div>
           <div>
             <label for="editTripDateInput" class="block text-xs font-extrabold text-slate-700 mb-1">التاريخ</label>
-            <input id="editTripDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+            <input id="editTripDateInput" type="date" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+          </div>
+          <div>
+            <label for="editTripStartTimeInput" class="block text-xs font-extrabold text-slate-700 mb-1">وقت الانطلاق</label>
+            <input id="editTripStartTimeInput" type="time" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+          </div>
+          <div>
+            <label for="editTripEndTimeInput" class="block text-xs font-extrabold text-slate-700 mb-1">وقت الوصول</label>
+            <input id="editTripEndTimeInput" type="time" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
           </div>
         </div>
         <div class="flex items-center gap-2 pt-1">
@@ -2274,7 +2305,7 @@
           </div>
           <div>
             <label for="addTripDateInput" class="block text-xs font-extrabold text-slate-700 mb-1">التاريخ</label>
-            <input id="addTripDateInput" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
+            <input id="addTripDateInput" type="date" dir="ltr" lang="en" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-bold text-slate-900" />
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <div>
@@ -2999,7 +3030,9 @@
       }
 
       async function supFetchAllFromSupabase() {
-        if (!sbClient || isOffline()) return;
+        if (isOffline()) return;
+        const clientSup = await ensureSupabaseClient();
+        if (!clientSup) return;
         try {
           const passHash = await sha256Hex(state.supervisorPassword || '');
           const { data, error } = await sbClient.rpc('sup_fetch_all', { p_pass_hash: passHash });
@@ -5502,7 +5535,7 @@
               renderAll();
               if (sbClient && !isOffline()) {
                 try {
-                  const passHash = await sha256Hex(state.supervisorPassword || '');
+                  const passHash = state.supervisorPassword ? await sha256Hex(state.supervisorPassword) : (state.supVerifiedHash || '');
                   await sbClient.rpc('sup_ack_fault', { p_pass_hash: passHash, p_id: fid });
                 } catch (e) {}
               }
@@ -5626,6 +5659,17 @@
                 document.getElementById('editTripVehCodeInput').value = tr.vehicleCode || '';
                 document.getElementById('editTripOrderInput').value = tr.orderBy || '';
                 document.getElementById('editTripDateInput').value = tr.date || getTodayStr();
+                const fmtIsoHHMM = (isoStr) => {
+                  if (!isoStr) return '';
+                  const dObj = new Date(isoStr);
+                  if (Number.isNaN(dObj.getTime())) return '';
+                  const p = getSyriaDateParts(dObj);
+                  return `${String(p.hour24).padStart(2, '0')}:${String(p.minute).padStart(2, '0')}`;
+                };
+                const stEl = document.getElementById('editTripStartTimeInput');
+                const enEl = document.getElementById('editTripEndTimeInput');
+                if (stEl) stEl.value = fmtIsoHHMM(tr.startTime);
+                if (enEl) enEl.value = fmtIsoHHMM(tr.endTime);
                 openModal('supEditTripModal');
               });
             });
@@ -5641,7 +5685,7 @@
                 }
                 if (sbClient && !isOffline()) {
                   try {
-                    const passHash = await sha256Hex(state.supervisorPassword || '');
+                    const passHash = state.supervisorPassword ? await sha256Hex(state.supervisorPassword) : (state.supVerifiedHash || '');
                     await sbClient.rpc('sup_delete_trip', { p_pass_hash: passHash, p_id: tid });
                   } catch (e) {}
                 }
@@ -6677,11 +6721,15 @@
         return { vType: raw, vCode: fallbackCode || '' };
       }
 
+      function cleanCellStr(el) {
+        return String((el && (el.innerText || el.textContent)) || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
       async function syncEditedA4TripsToDriverAndCloud() {
         const body = document.getElementById('supA4PreviewBody');
-        if (!body) return 0;
+        if (!body) return { updatedCount: 0, cloudOk: 0, cloudFail: 0 };
         const rows = Array.from(body.querySelectorAll('tr[data-trip-id]'));
-        if (!rows.length) return 0;
+        if (!rows.length) return { updatedCount: 0, cloudOk: 0, cloudFail: 0 };
 
         const changedTrips = [];
         rows.forEach(trEl => {
@@ -6691,18 +6739,18 @@
           if (!trip) return;
           const tds = trEl.querySelectorAll('td');
           if (tds.length < 7) return;
-          const vehParsed = parseEditedVehicleCell(tds[1].innerText.trim(), trip.vehicleType, trip.vehicleCode);
-          const newFrom = tds[2].innerText.trim() || trip.from;
-          const newTo = tds[3].innerText.trim() || trip.to;
-          const newOrder = tds[6].innerText.trim();
+          const vehParsed = parseEditedVehicleCell(cleanCellStr(tds[1]), trip.vehicleType, trip.vehicleCode);
+          const newFrom = cleanCellStr(tds[2]) || trip.from;
+          const newTo = cleanCellStr(tds[3]) || trip.to;
+          const newOrder = cleanCellStr(tds[6]);
           const newOrderVal = (newOrder && newOrder !== '—') ? newOrder : (trip.orderBy || '');
 
           const didChange = (
-            newFrom !== (trip.from || '') ||
-            newTo !== (trip.to || '') ||
-            newOrderVal !== (trip.orderBy || '') ||
-            vehParsed.vType !== (trip.vehicleType || '') ||
-            vehParsed.vCode !== (trip.vehicleCode || '')
+            newFrom !== String(trip.from || '').trim() ||
+            newTo !== String(trip.to || '').trim() ||
+            newOrderVal !== String(trip.orderBy || '').trim() ||
+            vehParsed.vType !== String(trip.vehicleType || '').trim() ||
+            vehParsed.vCode !== String(trip.vehicleCode || '').trim()
           );
           if (didChange) {
             trip.from = newFrom;
@@ -6714,16 +6762,22 @@
           }
         });
 
-        if (!changedTrips.length) return 0;
+        if (!changedTrips.length) return { updatedCount: 0, cloudOk: 0, cloudFail: 0 };
         saveState();
 
-        if (sbClient && !isOffline()) {
-          try {
-            const passHash = await sha256Hex(state.supervisorPassword || '');
+        let cloudOk = 0;
+        let cloudFail = 0;
+        if (!isOffline()) {
+          const client = await ensureSupabaseClient();
+          if (client) {
+            const passHash = state.supervisorPassword
+              ? await sha256Hex(state.supervisorPassword)
+              : (state.supVerifiedHash || '');
             const affectedDrivers = {};
             for (const tr of changedTrips) {
+              let savedCloud = false;
               try {
-                await sbClient.rpc('sup_update_trip', {
+                const rpcRes = await client.rpc('sup_update_trip', {
                   p_pass_hash: passHash,
                   p_id: tr.id,
                   p_from: tr.from,
@@ -6733,16 +6787,37 @@
                   p_order_by: tr.orderBy || '',
                   p_date: tr.date || null
                 });
+                if (rpcRes && !rpcRes.error) {
+                  savedCloud = true;
+                }
               } catch (e) {}
-              const dName = (tr.driverName || '').trim();
-              if (dName) affectedDrivers[dName] = (affectedDrivers[dName] || 0) + 1;
+              if (!savedCloud) {
+                try {
+                  const updRes = await client.from('trips').update({
+                    from_point: tr.from,
+                    to_point: tr.to,
+                    vehicle_code: tr.vehicleCode || '',
+                    vehicle_type: tr.vehicleType || 'آلية',
+                    order_by: tr.orderBy || '',
+                    trip_date: tr.date || null
+                  }).eq('id', tr.id);
+                  if (updRes && !updRes.error) savedCloud = true;
+                } catch (e) {}
+              }
+              if (savedCloud) {
+                cloudOk++;
+                const dName = (tr.driverName || '').trim();
+                if (dName) affectedDrivers[dName] = (affectedDrivers[dName] || 0) + 1;
+              } else {
+                cloudFail++;
+              }
             }
             for (const [drvName, cnt] of Object.entries(affectedDrivers)) {
               const alertMsg = cnt === 1
                 ? 'قام المشرف بتعديل بيانات حركة في سجلك — تم تحديث السجل تلقائياً'
                 : `قام المشرف بتعديل بيانات ${cnt} حركات في سجلك — تم تحديث السجل تلقائياً`;
               try {
-                await sbClient.rpc('sup_send_alert', {
+                await client.rpc('sup_send_alert', {
                   p_pass_hash: passHash,
                   p_target_all: false,
                   p_target_driver_name: drvName,
@@ -6750,12 +6825,12 @@
                 });
               } catch (e) {}
             }
-          } catch (e) {}
+          }
         }
 
         renderSupervisorDashboard();
         renderAll();
-        return changedTrips.length;
+        return { updatedCount: changedTrips.length, cloudOk, cloudFail };
       }
 
       const supA4EditBtn = document.getElementById('supA4EditToggleBtn');
@@ -6764,14 +6839,19 @@
           const nextState = !a4PreviewContext.isEditing;
           setA4PreviewEditMode(nextState);
           if (nextState) {
-            showToast('وضع التحرير مفعل — اضغط على أي خانة في التقرير لتعديلها مباشرة', 'info');
+            showToast('وضع التحرير مفعل — اضغط على أي خانة في الجدول لتعديلها ثم اضغط حفظ التعديل', 'info');
           } else {
-            const updatedCount = await syncEditedA4TripsToDriverAndCloud();
-            playSuccessTone();
-            if (updatedCount > 0) {
-              showToast(`تم حفظ وتحديث ${updatedCount} حركة وإشعار السائق فوراً ✓`, 'success');
+            showToast('جارٍ حفظ التعديلات وإرسالها للسائق...', 'info');
+            const res = await syncEditedA4TripsToDriverAndCloud();
+            if (res.updatedCount > 0 && res.cloudOk > 0) {
+              playSuccessTone();
+              showToast(`تم حفظ وتحديث ${res.cloudOk} حركة في قاعدة البيانات وإشعار السائق فوراً ✓`, 'success');
+            } else if (res.updatedCount > 0 && res.cloudFail > 0) {
+              playErrorTone();
+              showToast('تم حفظ التعديل محلياً لكن تعذّر التحديث على السحابة — تأكد من تسجيل الدخول والإنترنت', 'warning');
             } else {
-              showToast('تم حفظ تعديلاتك على التقرير — جاهز للطباعة أو المشاركة ✓', 'success');
+              playSuccessTone();
+              showToast('تم إنهاء التحرير — جاهز للطباعة أو المشاركة ✓', 'success');
             }
           }
         });
@@ -7897,36 +7977,67 @@
           const nVCode = document.getElementById('editTripVehCodeInput').value.trim();
           const nOrder = document.getElementById('editTripOrderInput').value.trim();
           const nDate = document.getElementById('editTripDateInput').value;
+          const nStartHHMM = (document.getElementById('editTripStartTimeInput')?.value || '').trim();
+          const nEndHHMM = (document.getElementById('editTripEndTimeInput')?.value || '').trim();
           if (!tid || !nFrom || !nTo) { showToast('أدخل نقطة الانطلاق والوصول', 'warning'); return; }
           const tr = state.trips.find(x => x.id === tid);
-          if (sbClient && !isOffline()) {
-            try {
-              const passHash = await sha256Hex(state.supervisorPassword || '');
-              await sbClient.rpc('sup_update_trip', {
-                p_pass_hash: passHash, p_id: tid, p_from: nFrom, p_to: nTo,
-                p_vehicle_code: nVCode, p_vehicle_type: nVType, p_order_by: nOrder, p_date: nDate || null
-              });
-              const targetDrv = (tr && tr.driverName || '').trim();
-              if (targetDrv) {
-                await sbClient.rpc('sup_send_alert', {
-                  p_pass_hash: passHash,
-                  p_target_all: false,
-                  p_target_driver_name: targetDrv,
-                  p_message: `قام المشرف بتعديل حركة (${nFrom} ← ${nTo}) في سجلك — تم تحديث السجل تلقائياً`
+          const baseDate = nDate || (tr && tr.date) || getTodayStr();
+          const buildSyriaIso = (hhmm, fallbackIso) => {
+            if (!hhmm) return fallbackIso || null;
+            const dObj = new Date(`${baseDate}T${hhmm}:00+03:00`);
+            return Number.isNaN(dObj.getTime()) ? (fallbackIso || null) : dObj.toISOString();
+          };
+          const newStartIso = buildSyriaIso(nStartHHMM, tr && tr.startTime);
+          const newEndIso = buildSyriaIso(nEndHHMM, tr && tr.endTime);
+
+          if (!isOffline()) {
+            const client = await ensureSupabaseClient();
+            if (client) {
+              try {
+                const passHash = state.supervisorPassword ? await sha256Hex(state.supervisorPassword) : (state.supVerifiedHash || '');
+                await client.rpc('sup_update_trip', {
+                  p_pass_hash: passHash, p_id: tid, p_from: nFrom, p_to: nTo,
+                  p_vehicle_code: nVCode, p_vehicle_type: nVType, p_order_by: nOrder, p_date: nDate || null
                 });
-              }
-            } catch (e) {}
+                if (nStartHHMM || nEndHHMM) {
+                  let timeSaved = false;
+                  try {
+                    const tRes = await client.rpc('sup_update_trip_times', {
+                      p_pass_hash: passHash, p_id: tid, p_start_time: newStartIso, p_end_time: newEndIso
+                    });
+                    if (tRes && !tRes.error) timeSaved = true;
+                  } catch (e) {}
+                  if (!timeSaved) {
+                    try {
+                      await client.from('trips').update({ start_time: newStartIso, end_time: newEndIso }).eq('id', tid);
+                    } catch (e) {}
+                  }
+                }
+                const targetDrv = (tr && tr.driverName || '').trim();
+                if (targetDrv) {
+                  await client.rpc('sup_send_alert', {
+                    p_pass_hash: passHash,
+                    p_target_all: false,
+                    p_target_driver_name: targetDrv,
+                    p_message: `قام المشرف بتعديل حركة (${nFrom} ← ${nTo}) في سجلك — تم تحديث السجل تلقائياً`
+                  });
+                }
+              } catch (e) {}
+            }
           }
           if (tr) {
             tr.from = nFrom; tr.to = nTo; tr.vehicleType = nVType; tr.vehicleCode = nVCode;
-            tr.orderBy = nOrder; if (nDate) tr.date = nDate;
+            tr.orderBy = nOrder;
+            if (nDate) tr.date = nDate;
+            if (newStartIso) tr.startTime = newStartIso;
+            if (newEndIso) tr.endTime = newEndIso;
           }
           saveState();
           closeModal('supEditTripModal');
           renderSupervisorDashboard();
           renderAll();
           playSuccessTone();
-          showToast('تم تعديل الحركة وتحديثها لدى السائق ✓', 'success');
+          showToast('تم تعديل الحركة والوقت وتحديثها لدى السائق ✓', 'success');
         });
       }
 
@@ -8087,7 +8198,7 @@
           const targetDrv = selectedSupDriver;
           if (sbClient && !isOffline()) {
             try {
-              const passHash = await sha256Hex(state.supervisorPassword || '');
+              const passHash = state.supervisorPassword ? await sha256Hex(state.supervisorPassword) : (state.supVerifiedHash || '');
               await sbClient.rpc('sup_delete_driver_records', { p_pass_hash: passHash, p_driver_name: targetDrv });
             } catch (err) {}
           }
@@ -9032,6 +9143,45 @@
       reconcileBgSyncedTripsFromIdb();
       window.addEventListener('load', () => { if (window.lucide) lucide.createIcons(); });
 
+      const supThemeBtn = document.getElementById('supStandaloneThemeBtn');
+      if (supThemeBtn) {
+        supThemeBtn.addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState(true);
+          applyDarkModeUI();
+          if (window.lucide) lucide.createIcons();
+          showToast(state.darkMode ? 'تم تفعيل الوضع الليلي 🌙' : 'تم تفعيل الوضع النهاري ☀️', 'info');
+        });
+      }
+      const supLogoutBtn = document.getElementById('supStandaloneLogoutBtn');
+      if (supLogoutBtn) {
+        supLogoutBtn.addEventListener('click', () => {
+          state.supAutoLogin = false;
+          saveState(true);
+          if (supAutoPollTimer) clearInterval(supAutoPollTimer);
+          closeModal('supervisorPanelModal');
+          const pIn = document.getElementById('supervisorPassInput');
+          if (pIn) pIn.value = '';
+          const errEl = document.getElementById('supervisorAuthError');
+          if (errEl) errEl.classList.add('hidden');
+          openModal('supervisorAuthModal');
+          showToast('تم تسجيل الخروج بنجاح', 'info');
+        });
+      }
+      if (state.supAutoLogin && state.supVerifiedHash && state.supervisorPassword) {
+        closeModal('supervisorAuthModal');
+        renderSupervisorDashboard();
+        openModal('supervisorPanelModal');
+        supFetchAllFromSupabase();
+        if (supAutoPollTimer) clearInterval(supAutoPollTimer);
+        supAutoPollTimer = setInterval(() => {
+          if (!document.getElementById('supervisorPanelModal').classList.contains('hidden')) {
+            supFetchAllFromSupabase();
+          }
+        }, 60000);
+      } else {
+        openModal('supervisorAuthModal');
+      }
       renderAll();
       if (!isOffline()) { syncPendingRecords(true, false); }
       setInterval(() => {
@@ -9058,42 +9208,7 @@
                   state.vehicleType = keepType;
                   state.lastWipeId = a.id;
                   saveState();
-                  const supThemeBtn = document.getElementById('supStandaloneThemeBtn');
-      if (supThemeBtn) {
-        supThemeBtn.addEventListener('click', () => {
-          state.darkMode = !state.darkMode;
-          saveState(true);
-          applyDarkModeUI();
-        });
-      }
-      const supLogoutBtn = document.getElementById('supStandaloneLogoutBtn');
-      if (supLogoutBtn) {
-        supLogoutBtn.addEventListener('click', () => {
-          state.supAutoLogin = false;
-          saveState(true);
-          if (supAutoPollTimer) clearInterval(supAutoPollTimer);
-          closeModal('supervisorPanelModal');
-          document.getElementById('supervisorPassInput').value = '';
-          document.getElementById('supervisorAuthError').classList.add('hidden');
-          openModal('supervisorAuthModal');
-          showToast('تم تسجيل الخروج بنجاح', 'info');
-        });
-      }
-      if (state.supAutoLogin && state.supVerifiedHash && state.supervisorPassword) {
-        closeModal('supervisorAuthModal');
-        renderSupervisorDashboard();
-        openModal('supervisorPanelModal');
-        supFetchAllFromSupabase();
-        if (supAutoPollTimer) clearInterval(supAutoPollTimer);
-        supAutoPollTimer = setInterval(() => {
-          if (!document.getElementById('supervisorPanelModal').classList.contains('hidden')) {
-            supFetchAllFromSupabase();
-          }
-        }, 60000);
-      } else {
-        openModal('supervisorAuthModal');
-      }
-      renderAll();
+                  renderAll();
                   showToast('تم تصفير البيانات من قِبل المشرف', 'info');
                 }
                 return;

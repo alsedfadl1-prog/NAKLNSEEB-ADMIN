@@ -1,5 +1,5 @@
 // Nassib Internal Transport Offline Cache, 4G Resilience & Background Sync Service Worker (v18)
-const CACHE_NAME = 'nassib-supervisor-cache-v7';
+const CACHE_NAME = 'nassib-supervisor-cache-v9';
 const CORE_URLS = [
   './',
   './index.html',
